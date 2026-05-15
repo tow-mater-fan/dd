@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solubility Lab — Double Displacement Reactions</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --bg2: #ede9e0;
+  --surface: #ffffff;
+  --surface2: #f8f6f1;
+  --border: rgba(0,0,0,0.1);
+  --border-strong: rgba(0,0,0,0.2);
+  --text: #1a1612;
+  --text2: #5a5248;
+  --text3: #8a8278;
+  --accent: #c4391a;
+  --accent-light: #f5e8e4;
+  --blue: #1a4fa8;
+  --blue-light: #e4ecf8;
+  --gold: #b87a00;
+  --gold-light: #faf0d7;
+  --green: #2a6e3a;
+  --green-light: #e4f2e8;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Fraunces', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a09080' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 52px 0 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 0;
+}
+
+.hd-left {}
+
+.lab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -1.5px;
+  color: var(--text);
+}
+h1 em { font-style: italic; color: var(--accent); }
+
+.hd-desc {
+  margin-top: 12px;
+  color: var(--text2);
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+.reaction-counter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 24px;
+  text-align: right;
+  min-width: 140px;
+  align-self: start;
+}
+.reaction-counter .big {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  display: block;
+}
+.reaction-counter .lbl {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 36px;
+}
+.tab-btn {
+  padding: 14px 22px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── LAB PANEL ── */
+.lab-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 780px) {
+  .lab-layout { grid-template-columns: 1fr; }
+  header { grid-template-columns: 1fr; }
+  .reaction-counter { text-align: left; width: fit-content; }
+}
+
+.controls-col {}
+
+.ctrl-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.ctrl-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.reagent-btn-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.reagent-btn {
+  padding: 9px 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  cursor: pointer;
+  text-align: left;
+  line-height: 1.4;
+  transition: all 0.15s;
+}
+.reagent-btn:hover { background: var(--bg2); border-color: var(--border-strong); color: var(--text); }
+.reagent-btn.selected { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+.reagent-btn .fml { font-size: 13px; font-weight: 500; display: block; }
+.reagent-btn .nm { font-size: 10px; color: var(--text3); }
+.reagent-btn.selected .nm { color: var(--accent); opacity: 0.7; }
+
+.plus-row {
+  text-align: center;
+  font-size: 20px;
+  color: var(--text3);
+  padding: 6px 0;
+  font-family: var(--serif);
+}
+
+.mix-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.mix-btn:hover { background: #a82e14; }
+.mix-btn:active { transform: scale(0.98); }
+.mix-btn svg { width: 16px; height: 16px; }
+
+/* ── VISUALIZATION ── */
+.viz-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.flask-area {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px 20px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  min-height: 260px;
+  position: relative;
+  overflow: hidden;
+}
+
+.flask-area::before {
+  content: 'REACTION CHAMBER';
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text3);
+}
+
+.beaker-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.beaker-name {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.beaker-chem {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 20px;
+  text-align: center;
+}
+
+.arrow-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  padding-bottom: 48px;
+  width: 50px;
+}
+.arrow-col svg {
+  width: 28px;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.arrow-col svg.show { opacity: 1; }
+.arrow-col svg.animated {
+  animation: arrow-pulse 0.8s ease-in-out 3;
+}
+@keyframes arrow-pulse {
+  0%,100% { transform: scaleX(1); opacity: 0.5; }
+  50% { transform: scaleX(1.2); opacity: 1; }
+}
+
+/* ── RESULT CARD ── */
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+.result-card.ppt-result { border-left: 3px solid var(--gold); }
+.result-card.no-rxn-result { border-left: 3px solid var(--text3); }
+
+.result-empty {
+  color: var(--text3);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.8;
+  padding: 20px 0;
+}
+
+.result-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.badge-ppt { background: var(--gold-light); color: var(--gold); }
+.badge-no { background: var(--surface2); color: var(--text3); }
+
+.eq-block {
+  margin-bottom: 12px;
+}
+.eq-lbl {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.eq-text {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.7;
+  word-break: break-word;
+}
+.eq-text .ppt { color: var(--gold); font-weight: 500; }
+.eq-text .spectator { color: var(--text3); }
+
+.expl-text {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.9;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+
+.ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  background: var(--blue-light);
+  color: var(--blue);
+  border: 1px solid rgba(26,79,168,0.2);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: 0.5px;
+}
+.ai-btn:hover { background: #d4e4f8; }
+.ai-btn svg { width: 14px; height: 14px; }
+
+.ai-response {
+  margin-top: 14px;
+  padding: 14px;
+  background: var(--blue-light);
+  border: 1px solid rgba(26,79,168,0.15);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.9;
+  display: none;
+}
+.ai-response.visible { display: block; }
+.ai-thinking {
+  color: var(--text3);
+  font-style: italic;
+}
+
+/* ── HISTORY ── */
+.history-area {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.history-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.clear-btn {
+  background: none;
+  border: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+.clear-btn:hover { color: var(--accent); }
+.history-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.history-item {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  transition: background 0.1s;
+}
+.history-item:hover { background: var(--surface2); cursor: pointer; }
+.history-item:last-child { border-bottom: none; }
+.history-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-ppt { background: var(--gold); }
+.dot-no { background: var(--border-strong); }
+.history-rxn { color: var(--text); }
+.history-outcome { font-size: 10px; color: var(--text3); text-align: right; }
+.history-empty {
+  padding: 24px 20px;
+  color: var(--text3);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ── THEORY TAB ── */
+.theory-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+@media (max-width: 680px) { .theory-layout { grid-template-columns: 1fr; } }
+
+.theory-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+}
+.theory-card h3 {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.theory-card p {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.9;
+}
+.eq-box {
+  margin-top: 14px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+.eq-box .arr { color: var(--accent); margin: 0 6px; }
+.eq-box .pv { color: var(--gold); font-weight: 500; }
+
+.steps-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.steps-card h3 {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.step-row {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-content { font-size: 12px; color: var(--text2); line-height: 1.8; }
+.step-content strong { color: var(--text); font-weight: 500; }
+
+/* ── SOLUBILITY TAB ── */
+.sol-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+
+.sol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.sol-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.sol-card h4 {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.sol-card .ion-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.badge-sol { background: var(--green-light); color: var(--green); }
+.badge-insol { background: var(--accent-light); color: var(--accent); }
+.sol-card p { font-size: 11px; color: var(--text2); line-height: 1.8; }
+.sol-card .exc { color: var(--accent); font-weight: 500; }
+
+/* ── SAFETY TAB ── */
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+.safety-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px;
+}
+.safety-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+.safety-card h4 { font-size: 12px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.safety-card p { font-size: 11px; color: var(--text2); line-height: 1.8; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 2px;
+  margin-top: 40px;
+  text-transform: uppercase;
+}
+
+/* ── BEAKER SVGs ── */
+.liq { transition: fill 0.8s ease, opacity 0.5s ease; }
+.bubble-anim { animation: bub-rise 2s ease-in infinite; opacity: 0; }
+@keyframes bub-rise {
+  0% { opacity: 0.6; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-28px); }
+}
+.ppt-fall { animation: fall 2s ease-out forwards; }
+@keyframes fall {
+  0% { opacity: 0; transform: translateY(-10px); }
+  30% { opacity: 1; }
+  100% { opacity: 0.9; transform: translateY(0px); }
+}
+
+/* Ksp badge */
+.ksp-badge {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--text3);
+  margin-left: 8px;
+  font-style: normal;
+}
+
+/* Streak indicator */
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 10px;
+}
+.streak-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border-strong);
+  transition: background 0.3s;
+}
+.streak-dot.ppt { background: var(--gold); }
+.streak-dot.no { background: var(--text3); }
+
+select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 10px 12px;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238a8278' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="hd-left">
+    <div class="lab-badge">⬡ Chemistry Simulation</div>
+    <h1>Double <em>Displacement</em><br>&amp; Precipitation</h1>
+    <p class="hd-desc">An interactive virtual lab exploring precipitation reactions, ionic equations, and solubility rules. Select two reagents and observe what happens at the molecular level.</p>
+  </div>
+  <div class="reaction-counter">
+    <span class="big" id="rxnCount">0</span>
+    <span class="lbl">Reactions Run</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('lab')">Lab Bench</button>
+  <button class="tab-btn" onclick="switchTab('theory')">Background Theory</button>
+  <button class="tab-btn" onclick="switchTab('solubility')">Solubility Rules</button>
+  <button class="tab-btn" onclick="switchTab('safety')">Lab Safety</button>
+</div>
+
+<!-- ═══ LAB TAB ═══ -->
+<div class="tab-panel active" id="tab-lab">
+
+  <div class="lab-layout">
+
+    <!-- Controls column -->
+    <div class="controls-col">
+      <div class="ctrl-card">
+        <span class="ctrl-label">Reagent A — Solution 1</span>
+        <div class="reagent-btn-group" id="groupA">
+          <button class="reagent-btn selected" data-val="AgNO3" onclick="selectReagent('A','AgNO3',this)">
+            <span class="fml">AgNO₃</span>
+            <span class="nm">Silver Nitrate</span>
+          </button>
+          <button class="reagent-btn" data-val="BaCl2" onclick="selectReagent('A','BaCl2',this)">
+            <span class="fml">BaCl₂</span>
+            <span class="nm">Barium Chloride</span>
+          </button>
+          <button class="reagent-btn" data-val="Pb(NO3)2" onclick="selectReagent('A','Pb(NO3)2',this)">
+            <span class="fml">Pb(NO₃)₂</span>
+            <span class="nm">Lead(II) Nitrate</span>
+          </button>
+          <button class="reagent-btn" data-val="FeCl3" onclick="selectReagent('A','FeCl3',this)">
+            <span class="fml">FeCl₃</span>
+            <span class="nm">Iron(III) Chloride</span>
+          </button>
+          <button class="reagent-btn" data-val="CaCl2" onclick="selectReagent('A','CaCl2',this)">
+            <span class="fml">CaCl₂</span>
+            <span class="nm">Calcium Chloride</span>
+          </button>
+          <button class="reagent-btn" data-val="Na2SO4" onclick="selectReagent('A','Na2SO4',this)">
+            <span class="fml">Na₂SO₄</span>
+            <span class="nm">Sodium Sulfate</span>
+          </button>
+          <button class="reagent-btn" data-val="Na2CO3" onclick="selectReagent('A','Na2CO3',this)">
+            <span class="fml">Na₂CO₃</span>
+            <span class="nm">Sodium Carbonate</span>
+          </button>
+          <button class="reagent-btn" data-val="NaCl" onclick="selectReagent('A','NaCl',this)">
+            <span class="fml">NaCl</span>
+            <span class="nm">Sodium Chloride</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="plus-row">+</div>
+
+      <div class="ctrl-card">
+        <span class="ctrl-label">Reagent B — Solution 2</span>
+        <div class="reagent-btn-group" id="groupB">
+          <button class="reagent-btn selected" data-val="NaCl" onclick="selectReagent('B','NaCl',this)">
+            <span class="fml">NaCl</span>
+            <span class="nm">Sodium Chloride</span>
+          </button>
+          <button class="reagent-btn" data-val="Na2SO4" onclick="selectReagent('B','Na2SO4',this)">
+            <span class="fml">Na₂SO₄</span>
+            <span class="nm">Sodium Sulfate</span>
+          </button>
+          <button class="reagent-btn" data-val="KI" onclick="selectReagent('B','KI',this)">
+            <span class="fml">KI</span>
+            <span class="nm">Potassium Iodide</span>
+          </button>
+          <button class="reagent-btn" data-val="Na2CO3" onclick="selectReagent('B','Na2CO3',this)">
+            <span class="fml">Na₂CO₃</span>
+            <span class="nm">Sodium Carbonate</span>
+          </button>
+          <button class="reagent-btn" data-val="NaOH" onclick="selectReagent('B','NaOH',this)">
+            <span class="fml">NaOH</span>
+            <span class="nm">Sodium Hydroxide</span>
+          </button>
+          <button class="reagent-btn" data-val="Na3PO4" onclick="selectReagent('B','Na3PO4',this)">
+            <span class="fml">Na₃PO₄</span>
+            <span class="nm">Sodium Phosphate</span>
+          </button>
+          <button class="reagent-btn" data-val="AgNO3" onclick="selectReagent('B','AgNO3',this)">
+            <span class="fml">AgNO₃</span>
+            <span class="nm">Silver Nitrate</span>
+          </button>
+          <button class="reagent-btn" data-val="BaCl2" onclick="selectReagent('B','BaCl2',this)">
+            <span class="fml">BaCl₂</span>
+            <span class="nm">Barium Chloride</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="mix-btn" onclick="runReaction()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M8 3v4M16 3v4M7 13l-3 8h16l-3-8M7 13h10M7 13V7h10v6"/>
+        </svg>
+        Mix Reagents & Observe
+      </button>
+
+      <div class="streak" id="streakRow" style="display:none">
+        <span>Last 5:</span>
+        <span class="streak-dot" id="s0"></span>
+        <span class="streak-dot" id="s1"></span>
+        <span class="streak-dot" id="s2"></span>
+        <span class="streak-dot" id="s3"></span>
+        <span class="streak-dot" id="s4"></span>
+      </div>
+    </div>
+
+    <!-- Visualization column -->
+    <div class="viz-col">
+
+      <!-- Flask area -->
+      <div class="flask-area">
+        <!-- Beaker A -->
+        <div class="beaker-unit">
+          <div class="beaker-name">Beaker A</div>
+          <div class="beaker-chem" id="chemA">AgNO₃(aq)</div>
+          <svg width="100" height="150" viewBox="0 0 100 150">
+            <defs><clipPath id="cA"><rect x="10" y="10" width="80" height="110" rx="2"/></clipPath></defs>
+            <rect id="liqA" x="10" y="55" width="80" height="65" fill="#cce0f8" opacity="0.75" clip-path="url(#cA)" class="liq"/>
+            <circle class="bubble-anim" cx="32" cy="100" r="2.5" fill="rgba(255,255,255,0.55)" style="animation-delay:0s"/>
+            <circle class="bubble-anim" cx="55" cy="110" r="2" fill="rgba(255,255,255,0.45)" style="animation-delay:0.7s"/>
+            <circle class="bubble-anim" cx="72" cy="98" r="2" fill="rgba(255,255,255,0.4)" style="animation-delay:1.4s"/>
+            <path d="M14 10 L8 130 Q8 135 14 135 L86 135 Q92 135 92 130 L86 10Z" fill="none" stroke="#c0b8a8" stroke-width="1.2"/>
+            <line x1="14" y1="10" x2="86" y2="10" stroke="#c0b8a8" stroke-width="1.2"/>
+            <line x1="86" y1="80" x2="91" y2="80" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="86" y1="100" x2="91" y2="100" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="86" y1="120" x2="91" y2="120" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="16" y1="18" x2="16" y2="128" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <!-- Arrow L -->
+        <div class="arrow-col">
+          <svg viewBox="0 0 28 12" fill="none" id="arrL">
+            <path d="M2 6 H24 M18 2 L24 6 L18 10" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Erlenmeyer flask (center) -->
+        <div class="beaker-unit">
+          <div class="beaker-name">Reaction Flask</div>
+          <div class="beaker-chem" id="chemMix" style="font-size:11px">—</div>
+          <svg width="130" height="170" viewBox="0 0 130 170">
+            <defs><clipPath id="cMix"><path d="M20 150 Q8 165 8 168 L122 168 Q122 165 110 150 Z"/></clipPath></defs>
+            <!-- body -->
+            <path d="M46 8 L46 70 L8 155 Q4 165 10 168 L120 168 Q126 165 122 155 L84 70 L84 8Z" fill="none" stroke="#c0b8a8" stroke-width="1.2"/>
+            <line x1="42" y1="8" x2="88" y2="8" stroke="#c0b8a8" stroke-width="1.2"/>
+            <!-- liquid body -->
+            <path id="liqMix" d="M12 155 Q8 163 10 168 L120 168 Q122 163 118 155 L65 82 Z" fill="#cce0f8" opacity="0" class="liq"/>
+            <!-- precipitate -->
+            <g id="pptGroup" opacity="0" style="transition: opacity 0.6s">
+              <rect id="pptRect" x="10" y="158" width="110" height="10" rx="1" fill="#c8a820"/>
+              <circle class="ppt-fall" cx="30" cy="154" r="2.5" fill="#c8a820" style="animation-delay:0.1s"/>
+              <circle class="ppt-fall" cx="50" cy="151" r="2" fill="#b89018" style="animation-delay:0.35s"/>
+              <circle class="ppt-fall" cx="65" cy="149" r="3" fill="#c8a820" style="animation-delay:0.55s"/>
+              <circle class="ppt-fall" cx="85" cy="151" r="2" fill="#b89018" style="animation-delay:0.2s"/>
+              <circle class="ppt-fall" cx="102" cy="154" r="2.5" fill="#c8a820" style="animation-delay:0.45s"/>
+            </g>
+            <line x1="22" y1="85" x2="14" y2="150" stroke="rgba(255,255,255,0.09)" stroke-width="4"/>
+          </svg>
+        </div>
+
+        <!-- Arrow R -->
+        <div class="arrow-col">
+          <svg viewBox="0 0 28 12" fill="none" id="arrR" style="transform: scaleX(-1)">
+            <path d="M2 6 H24 M18 2 L24 6 L18 10" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Beaker B -->
+        <div class="beaker-unit">
+          <div class="beaker-name">Beaker B</div>
+          <div class="beaker-chem" id="chemB">NaCl(aq)</div>
+          <svg width="100" height="150" viewBox="0 0 100 150">
+            <defs><clipPath id="cB"><rect x="10" y="10" width="80" height="110" rx="2"/></clipPath></defs>
+            <rect id="liqB" x="10" y="55" width="80" height="65" fill="#c8f0e0" opacity="0.75" clip-path="url(#cB)" class="liq"/>
+            <circle class="bubble-anim" cx="32" cy="100" r="2.5" fill="rgba(255,255,255,0.55)" style="animation-delay:0.3s"/>
+            <circle class="bubble-anim" cx="55" cy="110" r="2" fill="rgba(255,255,255,0.45)" style="animation-delay:1s"/>
+            <circle class="bubble-anim" cx="72" cy="98" r="2" fill="rgba(255,255,255,0.4)" style="animation-delay:1.7s"/>
+            <path d="M14 10 L8 130 Q8 135 14 135 L86 135 Q92 135 92 130 L86 10Z" fill="none" stroke="#c0b8a8" stroke-width="1.2"/>
+            <line x1="14" y1="10" x2="86" y2="10" stroke="#c0b8a8" stroke-width="1.2"/>
+            <line x1="86" y1="80" x2="91" y2="80" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="86" y1="100" x2="91" y2="100" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="86" y1="120" x2="91" y2="120" stroke="#d0c8b8" stroke-width="1"/>
+            <line x1="16" y1="18" x2="16" y2="128" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Result card -->
+      <div class="result-card" id="resultCard">
+        <p class="result-empty">Select two reagents and click <strong>"Mix Reagents"</strong> to observe the reaction. The simulation will show the molecular equation, net ionic equation, and whether a precipitate forms.</p>
+      </div>
+
+      <!-- History -->
+      <div class="history-area">
+        <div class="history-header">
+          <span>Experiment Log</span>
+          <button class="clear-btn" onclick="clearHistory()">Clear</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">No experiments yet. Mix your first reagents above.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══ THEORY TAB ═══ -->
+<div class="tab-panel" id="tab-theory">
+  <div class="theory-layout">
+    <div class="theory-card">
+      <h3>What is Double Displacement?</h3>
+      <p>In a double displacement (metathesis) reaction, the cations and anions of two ionic compounds exchange partners. The driving force is often the formation of a precipitate — an insoluble ionic compound that falls out of solution.</p>
+      <div class="eq-box">AB + CD <span class="arr">→</span> AD + CB</div>
+    </div>
+    <div class="theory-card">
+      <h3>Precipitation &amp; Ksp</h3>
+      <p>A precipitate forms when the product ions combine to exceed the <em>solubility product constant (K<sub>sp</sub>)</em>. Solubility rules predict whether a given ionic compound will dissolve or form a solid precipitate in aqueous solution.</p>
+      <div class="eq-box">Pb²⁺(aq) + 2I⁻(aq) <span class="arr">→</span> <span class="pv">PbI₂↓</span></div>
+    </div>
+    <div class="theory-card">
+      <h3>Net Ionic Equations</h3>
+      <p>Spectator ions — those that remain dissolved throughout — are removed from the equation. The net ionic equation shows only the species that actually participate in forming the precipitate.</p>
+      <div class="eq-box">Ba²⁺(aq) + SO₄²⁻(aq) <span class="arr">→</span> <span class="pv">BaSO₄↓</span></div>
+    </div>
+    <div class="theory-card">
+      <h3>Writing Net Ionic Equations</h3>
+      <p>Write all soluble strong electrolytes as dissociated ions. Keep insoluble precipitates, weak acids, and weak bases in molecular form. Cancel species appearing on both sides — those are your spectator ions.</p>
+      <div class="eq-box">Ag⁺(aq) + Cl⁻(aq) <span class="arr">→</span> <span class="pv">AgCl↓</span></div>
+    </div>
+  </div>
+
+  <div class="steps-card">
+    <h3>How to Predict a Precipitation Reaction</h3>
+    <div class="step-row">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>Write the molecular equation.</strong> Identify both reactants and their possible products by switching the anions between the two cations.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>Apply solubility rules to each product.</strong> If either product is insoluble, a precipitation reaction occurs and a precipitate forms.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">3</div>
+      <div class="step-content"><strong>Write the complete ionic equation.</strong> Dissociate all soluble ionic compounds into their individual ions. Keep the insoluble product as a formula unit with ↓.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">4</div>
+      <div class="step-content"><strong>Identify and remove spectator ions.</strong> Cancel ions that appear identically on both sides. The remaining equation is the net ionic equation.</div>
+    </div>
+    <div class="step-row">
+      <div class="step-num">5</div>
+      <div class="step-content"><strong>Balance the net ionic equation.</strong> Verify that both mass and charge are balanced on both sides of the arrow.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SOLUBILITY TAB ═══ -->
+<div class="tab-panel" id="tab-solubility">
+  <div class="sol-intro">
+    <strong>Solubility rules</strong> are guidelines that predict whether an ionic compound dissolves in water. When two solutions are mixed, examine what new ionic compounds could form — if any are insoluble, a precipitate results. The rules below apply at room temperature in dilute aqueous solutions.
+  </div>
+  <div class="sol-grid">
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">NO₃⁻ Nitrate</div>
+      <h4>Always Soluble</h4>
+      <p>All nitrate salts dissolve in water regardless of the cation. <strong>No exceptions.</strong></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">CH₃COO⁻ Acetate</div>
+      <h4>Always Soluble</h4>
+      <p>All acetate salts are soluble. <strong>No exceptions.</strong></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">Li⁺, Na⁺, K⁺</div>
+      <h4>Alkali Metals — Soluble</h4>
+      <p>All salts of lithium, sodium, potassium, rubidium, and cesium dissolve. <strong>No exceptions.</strong></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">NH₄⁺ Ammonium</div>
+      <h4>Always Soluble</h4>
+      <p>All ammonium salts dissolve in water. <strong>No exceptions.</strong></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">Cl⁻, Br⁻, I⁻ Halides</div>
+      <h4>Usually Soluble</h4>
+      <p>Most halide salts dissolve. <span class="exc">Exceptions: Ag⁺, Pb²⁺, Hg₂²⁺ → insoluble.</span></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-sol">SO₄²⁻ Sulfate</div>
+      <h4>Usually Soluble</h4>
+      <p>Most sulfates dissolve. <span class="exc">Exceptions: Ba²⁺, Pb²⁺, Ca²⁺, Ag⁺ → insoluble (or slightly).</span></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-insol">CO₃²⁻ Carbonate</div>
+      <h4>Usually Insoluble</h4>
+      <p>Most carbonates are insoluble. <span style="color:var(--green);font-weight:500">Exceptions: Na⁺, K⁺, NH₄⁺ → soluble.</span></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-insol">PO₄³⁻ Phosphate</div>
+      <h4>Usually Insoluble</h4>
+      <p>Most phosphates are insoluble. <span style="color:var(--green);font-weight:500">Exceptions: Na⁺, K⁺, NH₄⁺ → soluble.</span></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-insol">OH⁻ Hydroxide</div>
+      <h4>Usually Insoluble</h4>
+      <p>Most hydroxides are insoluble. <span style="color:var(--green);font-weight:500">Exceptions: Na⁺, K⁺, Ba²⁺ → soluble; Ca(OH)₂ slightly soluble.</span></p>
+    </div>
+    <div class="sol-card">
+      <div class="ion-badge badge-insol">S²⁻ Sulfide</div>
+      <h4>Usually Insoluble</h4>
+      <p>Most sulfides are insoluble. <span style="color:var(--green);font-weight:500">Exceptions: Na⁺, K⁺, NH₄⁺, Ca²⁺ → soluble.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SAFETY TAB ═══ -->
+<div class="tab-panel" id="tab-safety">
+  <div class="safety-grid">
+    <div class="safety-card">
+      <div class="safety-icon">🥽</div>
+      <h4>Eye Protection</h4>
+      <p>Wear chemical splash goggles at all times when handling solutions. Regular glasses are insufficient.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🧤</div>
+      <h4>Gloves Required</h4>
+      <p>Use nitrile or neoprene gloves. Lead(II) and silver compounds are toxic — avoid all skin contact.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🧥</div>
+      <h4>Protective Clothing</h4>
+      <p>Wear a lab coat and closed-toe shoes. Tie back hair and avoid loose clothing near reagents.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🌬️</div>
+      <h4>Ventilation</h4>
+      <p>Work in a fume hood when using volatile or toxic reagents. Never smell chemicals directly.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🚰</div>
+      <h4>Emergency Facilities</h4>
+      <p>Locate the eyewash station and safety shower before beginning. Flush eyes for 15 minutes if exposure occurs.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">⚠️</div>
+      <h4>Lead &amp; Silver Hazards</h4>
+      <p>Pb(NO₃)₂ and lead precipitates are toxic and cumulative. Dispose of all lead compounds as hazardous waste.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">♻️</div>
+      <h4>Waste Disposal</h4>
+      <p>All precipitates and reaction solutions must be collected in designated hazardous waste containers — never poured down the drain.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">📋</div>
+      <h4>Read the SDS</h4>
+      <p>Review the Safety Data Sheet for every chemical before use. Know the hazard classification and first aid procedures.</p>
+    </div>
+    <div class="safety-card">
+      <div class="safety-icon">🚫</div>
+      <h4>No Food or Drink</h4>
+      <p>Never eat, drink, or apply cosmetics in the lab. Wash hands thoroughly before leaving the laboratory.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>CHEM LAB — Double Displacement &amp; Precipitation · Interactive Simulation</footer>
+
+<script>
+const REACTIONS = {
+  "AgNO3+NaCl": {
+    ppt: true, pptFormula: "AgCl", pptName: "Silver Chloride",
+    pptColor: "#d0d0d0", pptColorDark: "#b8b8b8",
+    liquidColor: "#dae8f8",
+    ksp: "1.8 × 10⁻¹⁰",
+    molEq: "AgNO₃(aq) + NaCl(aq) → <span class='ppt'>AgCl(s)↓</span> + NaNO₃(aq)",
+    netEq: "Ag⁺(aq) + Cl⁻(aq) → <span class='ppt'>AgCl(s)↓</span>",
+    spectators: "Na⁺, NO₃⁻",
+    expl: "Silver ions (Ag⁺) combine with chloride ions (Cl⁻) to form silver chloride, a white curdy precipitate with an exceptionally low Ksp of 1.8 × 10⁻¹⁰. Na⁺ and NO₃⁻ remain in solution as spectator ions. AgCl is also photosensitive — it darkens on exposure to light, which was the basis of early photography."
+  },
+  "Pb(NO3)2+KI": {
+    ppt: true, pptFormula: "PbI₂", pptName: "Lead(II) Iodide",
+    pptColor: "#e8cc10", pptColorDark: "#c8a808",
+    liquidColor: "#f8f4a8",
+    ksp: "9.8 × 10⁻⁹",
+    molEq: "Pb(NO₃)₂(aq) + 2KI(aq) → <span class='ppt'>PbI₂(s)↓</span> + 2KNO₃(aq)",
+    netEq: "Pb²⁺(aq) + 2I⁻(aq) → <span class='ppt'>PbI₂(s)↓</span>",
+    spectators: "K⁺, NO₃⁻",
+    expl: "Lead(II) iodide forms a brilliant golden-yellow precipitate — the reaction is famously called \"golden rain.\" Two iodide ions are needed for each Pb²⁺ to satisfy the 2:1 stoichiometry. K⁺ and NO₃⁻ are spectators. ⚠️ Lead compounds are toxic; handle carefully and dispose as hazardous waste."
+  },
+  "BaCl2+Na2SO4": {
+    ppt: true, pptFormula: "BaSO₄", pptName: "Barium Sulfate",
+    pptColor: "#e8e8e0", pptColorDark: "#c8c8c0",
+    liquidColor: "#dce8f8",
+    ksp: "1.1 × 10⁻¹⁰",
+    molEq: "BaCl₂(aq) + Na₂SO₄(aq) → <span class='ppt'>BaSO₄(s)↓</span> + 2NaCl(aq)",
+    netEq: "Ba²⁺(aq) + SO₄²⁻(aq) → <span class='ppt'>BaSO₄(s)↓</span>",
+    spectators: "Na⁺, Cl⁻",
+    expl: "Barium sulfate is an extremely insoluble white solid with a Ksp of just 1.1 × 10⁻¹⁰. Interestingly, it is used medically as a contrast agent in gastrointestinal X-ray imaging — safe because it is so insoluble that almost none absorbs into the bloodstream. Na⁺ and Cl⁻ remain as spectator ions."
+  },
+  "FeCl3+Na2CO3": {
+    ppt: true, pptFormula: "Fe₂(CO₃)₃", pptName: "Iron(III) Carbonate",
+    pptColor: "#c06828", pptColorDark: "#a05018",
+    liquidColor: "#e8d8b8",
+    ksp: "~10⁻²⁸",
+    molEq: "2FeCl₃(aq) + 3Na₂CO₃(aq) → <span class='ppt'>Fe₂(CO₃)₃(s)↓</span> + 6NaCl(aq)",
+    netEq: "2Fe³⁺(aq) + 3CO₃²⁻(aq) → <span class='ppt'>Fe₂(CO₃)₃(s)↓</span>",
+    spectators: "Na⁺, Cl⁻",
+    expl: "Iron(III) carbonate forms a red-brown gelatinous precipitate. Most transition metal carbonates are insoluble (except those of alkali metals and ammonium). The 2:3 ratio reflects the charge balancing required — 2 Fe³⁺ need 3 CO₃²⁻ (each contributing 2⁻) to achieve electrical neutrality."
+  },
+  "Pb(NO3)2+Na2SO4": {
+    ppt: true, pptFormula: "PbSO₄", pptName: "Lead(II) Sulfate",
+    pptColor: "#e8e8d0", pptColorDark: "#c0c0a8",
+    liquidColor: "#e8f0d8",
+    ksp: "2.5 × 10⁻⁸",
+    molEq: "Pb(NO₃)₂(aq) + Na₂SO₄(aq) → <span class='ppt'>PbSO₄(s)↓</span> + 2NaNO₃(aq)",
+    netEq: "Pb²⁺(aq) + SO₄²⁻(aq) → <span class='ppt'>PbSO₄(s)↓</span>",
+    spectators: "Na⁺, NO₃⁻",
+    expl: "Lead(II) sulfate is a white insoluble precipitate. Although most sulfates are soluble, Pb²⁺ is a notable exception because of its large polarizing power, which distorts the sulfate ion and reduces lattice solubility. Na⁺ and NO₃⁻ are spectator ions."
+  },
+  "CaCl2+Na2CO3": {
+    ppt: true, pptFormula: "CaCO₃", pptName: "Calcium Carbonate",
+    pptColor: "#f0ece0", pptColorDark: "#d0ccc0",
+    liquidColor: "#e8f8e8",
+    ksp: "3.4 × 10⁻⁹",
+    molEq: "CaCl₂(aq) + Na₂CO₃(aq) → <span class='ppt'>CaCO₃(s)↓</span> + 2NaCl(aq)",
+    netEq: "Ca²⁺(aq) + CO₃²⁻(aq) → <span class='ppt'>CaCO₃(s)↓</span>",
+    spectators: "Na⁺, Cl⁻",
+    expl: "Calcium carbonate precipitates as a chalky white solid — the main component of limestone, marble, chalk, and seashells. Its moderate Ksp of 3.4 × 10⁻⁹ drives precipitation readily. This is also the basis of hard water scale formation in pipes and kettles."
+  },
+  "AgNO3+Na2SO4": {
+    ppt: true, pptFormula: "Ag₂SO₄", pptName: "Silver Sulfate",
+    pptColor: "#f0ece4", pptColorDark: "#d0c8b0",
+    liquidColor: "#fffce0",
+    ksp: "1.2 × 10⁻⁵",
+    molEq: "2AgNO₃(aq) + Na₂SO₄(aq) → <span class='ppt'>Ag₂SO₄(s)↓</span> + 2NaNO₃(aq)",
+    netEq: "2Ag⁺(aq) + SO₄²⁻(aq) → <span class='ppt'>Ag₂SO₄(s)↓</span>",
+    spectators: "Na⁺, NO₃⁻",
+    expl: "Silver sulfate forms a slightly soluble white precipitate. Its Ksp of 1.2 × 10⁻⁵ is relatively high — it only precipitates when concentrations are sufficiently large. Two Ag⁺ ions are needed to balance the 2⁻ charge of one SO₄²⁻, giving a 2:1 stoichiometric ratio."
+  },
+  "FeCl3+NaOH": {
+    ppt: true, pptFormula: "Fe(OH)₃", pptName: "Iron(III) Hydroxide",
+    pptColor: "#b84010", pptColorDark: "#903008",
+    liquidColor: "#e8c090",
+    ksp: "2.8 × 10⁻³⁹",
+    molEq: "FeCl₃(aq) + 3NaOH(aq) → <span class='ppt'>Fe(OH)₃(s)↓</span> + 3NaCl(aq)",
+    netEq: "Fe³⁺(aq) + 3OH⁻(aq) → <span class='ppt'>Fe(OH)₃(s)↓</span>",
+    spectators: "Na⁺, Cl⁻",
+    expl: "Iron(III) hydroxide forms a characteristic rust-brown gelatinous precipitate with one of the lowest Ksp values known (2.8 × 10⁻³⁹). This explains why iron rusts so readily — Fe(OH)₃ is essentially insoluble. Three OH⁻ ions are needed to balance the 3+ charge of Fe³⁺."
+  },
+  "Pb(NO3)2+Na2CO3": {
+    ppt: true, pptFormula: "PbCO₃", pptName: "Lead(II) Carbonate",
+    pptColor: "#e8e8f0", pptColorDark: "#c0c0d0",
+    liquidColor: "#d8e8f0",
+    ksp: "7.4 × 10⁻¹⁴",
+    molEq: "Pb(NO₃)₂(aq) + Na₂CO₃(aq) → <span class='ppt'>PbCO₃(s)↓</span> + 2NaNO₃(aq)",
+    netEq: "Pb²⁺(aq) + CO₃²⁻(aq) → <span class='ppt'>PbCO₃(s)↓</span>",
+    spectators: "Na⁺, NO₃⁻",
+    expl: "Lead(II) carbonate is a white insoluble precipitate historically known as 'white lead,' once used in paint. Its low Ksp (7.4 × 10⁻¹⁴) ensures nearly complete precipitation. ⚠️ PbCO₃ is highly toxic — it is a cumulative neurotoxin and must be disposed of as hazardous waste."
+  },
+  "AgNO3+Na3PO4": {
+    ppt: true, pptFormula: "Ag₃PO₄", pptName: "Silver Phosphate",
+    pptColor: "#e0b030", pptColorDark: "#c09010",
+    liquidColor: "#f8e880",
+    ksp: "8.9 × 10⁻¹⁷",
+    molEq: "3AgNO₃(aq) + Na₃PO₄(aq) → <span class='ppt'>Ag₃PO₄(s)↓</span> + 3NaNO₃(aq)",
+    netEq: "3Ag⁺(aq) + PO₄³⁻(aq) → <span class='ppt'>Ag₃PO₄(s)↓</span>",
+    spectators: "Na⁺, NO₃⁻",
+    expl: "Silver phosphate forms a striking yellow precipitate with photocatalytic properties used in antimicrobial applications. The 3:1 stoichiometry arises because PO₄³⁻ carries a 3⁻ charge, requiring three Ag⁺ ions for charge balance. Na⁺ and NO₃⁻ remain as spectator ions."
+  },
+  "BaCl2+NaOH": {
+    ppt: true, pptFormula: "Ba(OH)₂", pptName: "Barium Hydroxide",
+    pptColor: "#e8e8f8", pptColorDark: "#c0c0d8",
+    liquidColor: "#e8f0f8",
+    ksp: "5 × 10⁻³",
+    molEq: "BaCl₂(aq) + 2NaOH(aq) → <span class='ppt'>Ba(OH)₂(s)↓</span> + 2NaCl(aq)",
+    netEq: "Ba²⁺(aq) + 2OH⁻(aq) → <span class='ppt'>Ba(OH)₂(s)↓</span>",
+    spectators: "Na⁺, Cl⁻",
+    expl: "Barium hydroxide is only slightly soluble — it sits on the boundary between soluble and insoluble, with Ksp ≈ 5 × 10⁻³. A faint white precipitate may form at higher concentrations. Note that Ba(OH)₂ is considered 'slightly soluble' and is one of the exceptions to the rule that hydroxides are insoluble for Ba²⁺."
+  },
+  "NaCl+Na2SO4": {
+    ppt: false,
+    molEq: "NaCl(aq) + Na₂SO₄(aq) → No Reaction",
+    netEq: "All ions remain in solution — no net ionic equation",
+    expl: "No precipitate forms. Both sodium chloride and sodium sulfate are fully soluble, and all possible product combinations (Na⁺, Cl⁻, SO₄²⁻) are also soluble. Every ion is a spectator. This mixture produces no observable change and has no net ionic equation."
+  },
+  "NaCl+Na2CO3": {
+    ppt: false,
+    molEq: "NaCl(aq) + Na₂CO₃(aq) → No Reaction",
+    netEq: "All ions remain in solution — no net ionic equation",
+    expl: "No precipitate forms. Sodium carbonate is soluble (alkali metal rule), and all combinations of Na⁺, Cl⁻, and CO₃²⁻ remain dissolved. All ions are spectators, and no driving force exists for a net reaction."
+  },
+  "BaCl2+NaCl": {
+    ppt: false,
+    molEq: "BaCl₂(aq) + NaCl(aq) → No Reaction",
+    netEq: "All ions remain in solution — no net ionic equation",
+    expl: "No precipitate forms. All chloride salts (except AgCl, PbCl₂, and Hg₂Cl₂) are soluble. Both possible products — BaCl₂ and NaCl — are freely soluble, so the ions simply remain mixed in solution as spectators."
+  },
+  "Na2SO4+Na2CO3": {
+    ppt: false,
+    molEq: "Na₂SO₄(aq) + Na₂CO₃(aq) → No Reaction",
+    netEq: "All ions remain in solution — no net ionic equation",
+    expl: "No precipitate forms. Both sodium sulfate and sodium carbonate are soluble sodium salts. All ions (Na⁺, SO₄²⁻, CO₃²⁻) remain dissolved, and all are spectators. No net ionic equation exists."
+  }
+};
+
+const ALIASES = {
+  "NaCl+AgNO3": "AgNO3+NaCl",
+  "KI+Pb(NO3)2": "Pb(NO3)2+KI",
+  "Na2SO4+BaCl2": "BaCl2+Na2SO4",
+  "Na2CO3+FeCl3": "FeCl3+Na2CO3",
+  "Na2SO4+Pb(NO3)2": "Pb(NO3)2+Na2SO4",
+  "Na2CO3+CaCl2": "CaCl2+Na2CO3",
+  "Na2SO4+AgNO3": "AgNO3+Na2SO4",
+  "NaOH+FeCl3": "FeCl3+NaOH",
+  "Na2CO3+Pb(NO3)2": "Pb(NO3)2+Na2CO3",
+  "Na3PO4+AgNO3": "AgNO3+Na3PO4",
+  "NaOH+BaCl2": "BaCl2+NaOH",
+  "Na2SO4+NaCl": "NaCl+Na2SO4",
+  "Na2CO3+NaCl": "NaCl+Na2CO3",
+  "NaCl+BaCl2": "BaCl2+NaCl",
+  "Na2CO3+Na2SO4": "Na2SO4+Na2CO3"
+};
+
+const LIQUID_COLORS = {
+  AgNO3: "#cce0f8", BaCl2: "#c8ddf8", "Pb(NO3)2": "#d8f0d0",
+  FeCl3: "#f0d060", Na2SO4: "#e0f8f0", CaCl2: "#ccf0e0",
+  Na2CO3: "#e0d0f8", NaCl: "#c0f0ff", KI: "#ffd8b8",
+  NaOH: "#c8f0c8", Na3PO4: "#f0e0c0", AgNO3B: "#cce0f8", BaCl2B: "#c8ddf8"
+};
+
+const LABELS = {
+  AgNO3: "AgNO₃(aq)", BaCl2: "BaCl₂(aq)", "Pb(NO3)2": "Pb(NO₃)₂(aq)",
+  FeCl3: "FeCl₃(aq)", Na2SO4: "Na₂SO₄(aq)", CaCl2: "CaCl₂(aq)",
+  Na2CO3: "Na₂CO₃(aq)", NaCl: "NaCl(aq)", KI: "KI(aq)",
+  NaOH: "NaOH(aq)", Na3PO4: "Na₃PO₄(aq)"
+};
+
+let selA = "AgNO3", selB = "NaCl";
+let rxnCount = 0;
+let history = [];
+let lastRxn = null;
+let streak = [];
+
+function selectReagent(side, val, btn) {
+  const group = document.getElementById('group' + side);
+  group.querySelectorAll('.reagent-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  if (side === 'A') { selA = val; updateBeakerA(); }
+  else { selB = val; updateBeakerB(); }
+}
+
+function updateBeakerA() {
+  document.getElementById('liqA').style.fill = LIQUID_COLORS[selA] || "#cce0f8";
+  document.getElementById('chemA').textContent = LABELS[selA] || selA + "(aq)";
+}
+function updateBeakerB() {
+  document.getElementById('liqB').style.fill = LIQUID_COLORS[selB] || "#c8f0e0";
+  document.getElementById('chemB').textContent = LABELS[selB] || selB + "(aq)";
+}
+
+updateBeakerA(); updateBeakerB();
+
+function getRxn(a, b) {
+  let key = a + "+" + b;
+  if (REACTIONS[key]) return { key, rxn: REACTIONS[key] };
+  if (ALIASES[key]) { const k = ALIASES[key]; return { key: k, rxn: REACTIONS[k] }; }
+  key = b + "+" + a;
+  if (REACTIONS[key]) return { key, rxn: REACTIONS[key] };
+  if (ALIASES[key]) { const k = ALIASES[key]; return { key: k, rxn: REACTIONS[k] }; }
+  return null;
+}
+
+function runReaction() {
+  if (selA === selB) {
+    alert("Please select two different reagents.");
+    return;
+  }
+  const found = getRxn(selA, selB);
+  rxnCount++;
+  document.getElementById('rxnCount').textContent = rxnCount;
+
+  const arrL = document.getElementById('arrL');
+  const arrR = document.getElementById('arrR');
+  arrL.classList.add('show', 'animated');
+  arrR.classList.add('show', 'animated');
+  setTimeout(() => { arrL.classList.remove('animated'); arrR.classList.remove('animated'); }, 2500);
+
+  const liqMix = document.getElementById('liqMix');
+  const pptGrp = document.getElementById('pptGroup');
+  const pptRect = document.getElementById('pptRect');
+
+  pptGrp.style.opacity = "0";
+  liqMix.style.opacity = "0";
+  document.getElementById('chemMix').textContent = "Mixing…";
+
+  setTimeout(() => {
+    if (!found) {
+      liqMix.setAttribute('fill', "#cce0f8");
+      liqMix.style.opacity = "0.7";
+      document.getElementById('chemMix').textContent = "Mixed (aq)";
+      renderResult(null, selA, selB);
+      addHistory(selA, selB, null);
+      return;
+    }
+    const { rxn } = found;
+    liqMix.setAttribute('fill', rxn.liquidColor || "#cce0f8");
+    liqMix.style.opacity = "0.8";
+
+    if (rxn.ppt) {
+      pptRect.setAttribute('fill', rxn.pptColor);
+      document.querySelectorAll('.ppt-fall').forEach(el => {
+        el.setAttribute('fill', rxn.pptColor);
+        el.classList.remove('ppt-fall');
+        void el.offsetWidth;
+        el.classList.add('ppt-fall');
+      });
+      setTimeout(() => { pptGrp.style.opacity = "1"; }, 500);
+      document.getElementById('chemMix').textContent = rxn.pptFormula + "↓ formed";
+    } else {
+      document.getElementById('chemMix').textContent = "Mixed (aq) — clear";
+    }
+
+    lastRxn = rxn;
+    renderResult(rxn, selA, selB);
+    addHistory(selA, selB, rxn);
+  }, 350);
+}
+
+function renderResult(rxn, a, b) {
+  const card = document.getElementById('resultCard');
+  card.className = 'result-card';
+
+  if (!rxn) {
+    card.classList.add('no-rxn-result');
+    card.innerHTML = `
+      <div class="result-badge badge-no">⬤ No Reaction Data</div>
+      <div class="eq-block">
+        <div class="eq-lbl">Outcome</div>
+        <div class="eq-text">${a} + ${b} → consult solubility table</div>
+      </div>
+      <div class="expl-text">No specific reaction data for this pair. Apply solubility rules: if all possible products are soluble, no precipitate forms and there is no net ionic equation.</div>
+    `;
+    return;
+  }
+
+  if (rxn.ppt) {
+    card.classList.add('ppt-result');
+    card.innerHTML = `
+      <div class="result-badge badge-ppt">
+        <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${rxn.pptColor};border:1px solid rgba(0,0,0,0.15)"></span>
+        Precipitate Formed — ${rxn.pptName} (${rxn.pptFormula})
+        ${rxn.ksp ? `<span class="ksp-badge">K<sub>sp</sub> = ${rxn.ksp}</span>` : ''}
+      </div>
+      <div class="eq-block">
+        <div class="eq-lbl">Molecular Equation</div>
+        <div class="eq-text">${rxn.molEq}</div>
+      </div>
+      <div class="eq-block">
+        <div class="eq-lbl">Net Ionic Equation</div>
+        <div class="eq-text">${rxn.netEq}</div>
+      </div>
+      ${rxn.spectators ? `<div class="eq-block"><div class="eq-lbl">Spectator Ions</div><div class="eq-text" style="color:var(--text3)">${rxn.spectators}</div></div>` : ''}
+      <div class="expl-text">${rxn.expl}</div>
+      <button class="ai-btn" onclick="askAI()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        Ask AI to explain further
+      </button>
+      <div class="ai-response" id="aiResponse"></div>
+    `;
+  } else {
+    card.classList.add('no-rxn-result');
+    card.innerHTML = `
+      <div class="result-badge badge-no">○ No Precipitate — Solution Remains Clear</div>
+      <div class="eq-block">
+        <div class="eq-lbl">Molecular Equation</div>
+        <div class="eq-text" style="color:var(--text2)">${rxn.molEq}</div>
+      </div>
+      <div class="eq-block">
+        <div class="eq-lbl">Net Ionic Equation</div>
+        <div class="eq-text" style="color:var(--text3)">${rxn.netEq}</div>
+      </div>
+      <div class="expl-text">${rxn.expl}</div>
+      <button class="ai-btn" onclick="askAI()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        Ask AI why no reaction occurs
+      </button>
+      <div class="ai-response" id="aiResponse"></div>
+    `;
+  }
+}
+
+async function askAI() {
+  const aiDiv = document.getElementById('aiResponse');
+  if (!aiDiv) return;
+  if (!lastRxn) return;
+  aiDiv.className = 'ai-response visible';
+  aiDiv.innerHTML = '<span class="ai-thinking">Thinking…</span>';
+
+  const prompt = lastRxn.ppt
+    ? `You are a chemistry tutor explaining a double displacement reaction to a high school student. The reaction is: ${lastRxn.molEq.replace(/<[^>]+>/g,'')}. The net ionic equation is: ${lastRxn.netEq.replace(/<[^>]+>/g,'')}. The precipitate is ${lastRxn.pptName} with Ksp = ${lastRxn.ksp}. Give a concise, engaging 3-4 sentence explanation of WHY this precipitate forms using concepts of Ksp, lattice energy, and ion pairing. Use plain text, no markdown symbols.`
+    : `You are a chemistry tutor explaining to a high school student why mixing ${selA} and ${selB} in water produces NO precipitate and no net ionic equation. Give a clear, concise 3-sentence explanation using solubility rules. Use plain text, no markdown symbols.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const txt = data.content?.map(c => c.text || "").join("") || "Unable to get AI response.";
+    aiDiv.innerHTML = txt;
+  } catch (e) {
+    aiDiv.innerHTML = "Could not reach AI. Please check your connection.";
+  }
+}
+
+function addHistory(a, b, rxn) {
+  const entry = {
+    a, b,
+    label: `${LABELS[a] || a} + ${LABELS[b] || b}`,
+    outcome: rxn ? (rxn.ppt ? rxn.pptName : "No reaction") : "Unknown",
+    ppt: rxn ? rxn.ppt : null,
+    rxn
+  };
+  history.unshift(entry);
+  if (history.length > 12) history.pop();
+  updateStreak(rxn ? rxn.ppt : null);
+  renderHistory();
+}
+
+function updateStreak(isPpt) {
+  streak.unshift(isPpt);
+  if (streak.length > 5) streak.pop();
+  const row = document.getElementById('streakRow');
+  row.style.display = 'flex';
+  for (let i = 0; i < 5; i++) {
+    const dot = document.getElementById('s' + i);
+    dot.className = 'streak-dot';
+    if (i < streak.length) {
+      if (streak[i] === true) dot.classList.add('ppt');
+      else if (streak[i] === false) dot.classList.add('no');
+    }
+  }
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (!history.length) {
+    list.innerHTML = '<p class="history-empty">No experiments yet.</p>';
+    return;
+  }
+  list.innerHTML = history.map((e, i) => `
+    <div class="history-item" onclick="replayHistory(${i})">
+      <span class="history-dot ${e.ppt === true ? 'dot-ppt' : 'dot-no'}"></span>
+      <span class="history-rxn">${e.label}</span>
+      <span class="history-outcome">${e.outcome}</span>
+    </div>
+  `).join('');
+}
+
+function replayHistory(i) {
+  const e = history[i];
+  // Select the buttons
+  const btnA = document.querySelector(`#groupA [data-val="${e.a}"]`);
+  const btnB = document.querySelector(`#groupB [data-val="${e.b}"]`);
+  if (btnA) { selectReagent('A', e.a, btnA); }
+  if (btnB) { selectReagent('B', e.b, btnB); }
+  lastRxn = e.rxn;
+  renderResult(e.rxn, e.a, e.b);
+}
+
+function clearHistory() {
+  history = [];
+  streak = [];
+  document.getElementById('streakRow').style.display = 'none';
+  renderHistory();
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>
